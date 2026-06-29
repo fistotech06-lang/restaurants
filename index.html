@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savrio - Hero & Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#18181a',
+                        brandOrange: '#fca311',
+                        brandGreen: '#a1d32c',
+                        brandRed: '#e63946',
+                        brandCoral: '#de4c44',
+                        lightBg: '#f4f6f9', /* Menu section background */
+                        brandPink: '#f9315d', /* For cart price/button */
+                        brandYellow: '#fdd01a' /* Menu accents */
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['"Alfa Slab One"', 'cursive', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #18181a;
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Active dot styling */
+        .dot-active {
+            border-color: #fca311 !important;
+        }
+        .dot-active .inner-dot {
+            background-color: #fca311 !important;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="w-full relative">
+
+    <!-- Hero Section Container (100vh) -->
+    <div class="relative w-full h-[100vh] overflow-hidden bg-darkBg text-white">
+        
+        <!-- Header / Logo (Fixed inside Hero) -->
+        <div class="absolute top-[8vh] left-[6vw] flex flex-col z-20">
+            <div class="flex items-center">
+                <div class="relative flex items-end">
+                    <span class="text-[3vw] font-bold text-brandRed italic" style="text-shadow: 2px 2px 0 #000;">S</span>
+                    <span class="text-[2.2vw] font-bold tracking-wider mb-[0.2vw]">AVRIO</span>
+                </div>
+            </div>
+            <div class="text-[0.6vw] tracking-[0.3em] font-semibold text-brandRed mt-1">
+                <span class="text-gray-500">—</span> FRESH <span class="text-gray-500">—</span> FAST <span class="text-gray-500">—</span> FLAVORFUL <span class="text-gray-500">—</span>
+            </div>
+        </div>
+
+        <!-- Slider Track -->
+        <div id="sliderTrack" class="flex w-[300vw] h-[100vh] transition-transform duration-700 ease-in-out">
+            
+            <!-- Slide 1: Kings Burger -->
+            <div class="w-[100vw] h-[100vh] relative flex-shrink-0">
+                <!-- Text Content -->
+                <div class="absolute top-[40vh] left-[6vw] z-10 w-[45vw]">
+                    <p class="text-brandOrange font-bold text-[1.4vw] mb-[1vh]">Fastest Delivery & Easy Pickup</p>
+                    <h1 class="text-[6vw] font-heading leading-[1.1] tracking-wide mb-[2vh]">Kings Burger</h1>
+                    <div class="w-[5vw] h-[0.5vh] bg-brandOrange mb-[3vh]"></div>
+                    <p class="text-[1.3vw] font-medium leading-[1.6] text-gray-200 w-[80%]">
+                        Good food starts with good ingredients.<br>We only bring you the best.
+                    </p>
+                </div>
+                <!-- Background Shape -->
+                <div class="absolute right-0 top-[22.5vh] h-[55vh] w-[50vw] bg-brandGreen rounded-l-[1000px] z-0"></div>
+                
+                <!-- Soft Dark Drop Shadow to block the green bleed while looking natural -->
+                <div class="absolute right-[1vw] top-[45vh] -translate-y-1/2 w-[55vw] h-[55vw] rounded-full z-[5] bg-[radial-gradient(circle,rgba(0,0,0,0.8)_25%,rgba(0,0,0,0)_65%)] pointer-events-none"></div>
+
+                <!-- Larger Burger Video Overlay -->
+                <video src="burger.webm" autoplay loop muted playsinline class="absolute right-[1vw] top-[45vh] -translate-y-1/2 w-[55vw] h-auto max-h-[85vh] z-10 object-contain drop-shadow-2xl mix-blend-screen pointer-events-none"></video>
+            </div>
+
+            <!-- Slide 2: Delicious Food -->
+            <div class="w-[100vw] h-[100vh] relative flex-shrink-0">
+                <div class="absolute top-[40vh] left-[6vw] z-10 w-[45vw]">
+                    <p class="text-brandOrange font-bold text-[1.4vw] mb-[1vh]">Fastest Delivery & Easy Pickup</p>
+                    <h1 class="text-[6vw] font-heading leading-[1.1] tracking-wide mb-[2vh]">Delicious Food</h1>
+                    <div class="w-[5vw] h-[0.5vh] bg-brandOrange mb-[3vh]"></div>
+                    <p class="text-[1.3vw] font-medium leading-[1.6] text-gray-200 w-[80%]">
+                        Good food starts with good ingredients.<br>We only bring you the best.
+                    </p>
+                </div>
+                <div class="absolute right-0 top-[22.5vh] h-[55vh] w-[50vw] bg-brandOrange rounded-l-[1000px] z-0"></div>
+            </div>
+
+            <!-- Slide 3: Food Platter -->
+            <div class="w-[100vw] h-[100vh] relative flex-shrink-0">
+                <div class="absolute top-[40vh] left-[6vw] z-10 w-[45vw]">
+                    <p class="text-brandOrange font-bold text-[1.4vw] mb-[1vh]">Fastest Delivery & Easy Pickup</p>
+                    <h1 class="text-[6vw] font-heading leading-[1.1] tracking-wide mb-[2vh]">Food Platter</h1>
+                    <div class="w-[5vw] h-[0.5vh] bg-brandOrange mb-[3vh]"></div>
+                    <p class="text-[1.3vw] font-medium leading-[1.6] text-gray-200 w-[80%]">
+                        Good food starts with good ingredients.<br>We only bring you the best.
+                    </p>
+                </div>
+                <div class="absolute right-0 top-[20vh] h-[60vh] w-[50vw] bg-brandCoral rounded-l-[1000px] z-0"></div>
+            </div>
+
+        </div>
+
+        <!-- Pagination Controls (Fixed inside Hero Bottom) -->
+        <div class="absolute bottom-[6vh] w-full px-[6vw] flex justify-between items-center z-20">
+            <!-- Left Arrow -->
+            <button id="prevBtn" onclick="prevSlide()" class="w-[3.5vw] h-[3.5vw] rounded-full border border-gray-500 flex items-center justify-center hover:bg-gray-800 transition">
+                <svg class="w-[1.5vw] h-[1.5vw] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <!-- Dots -->
+            <div class="flex gap-[1vw] items-center" id="dotsContainer">
+                <div onclick="goToSlide(0)" class="dot cursor-pointer w-[1.2vw] h-[1.2vw] rounded-full border-[2px] border-transparent p-[2px] flex items-center justify-center dot-active transition-all">
+                    <div class="inner-dot w-full h-full bg-gray-400 rounded-full transition-all"></div>
+                </div>
+                <div onclick="goToSlide(1)" class="dot cursor-pointer w-[1.2vw] h-[1.2vw] rounded-full border-[2px] border-transparent p-[2px] flex items-center justify-center transition-all">
+                    <div class="inner-dot w-[0.8vw] h-[0.8vw] bg-gray-400 rounded-full transition-all"></div>
+                </div>
+                <div onclick="goToSlide(2)" class="dot cursor-pointer w-[1.2vw] h-[1.2vw] rounded-full border-[2px] border-transparent p-[2px] flex items-center justify-center transition-all">
+                    <div class="inner-dot w-[0.8vw] h-[0.8vw] bg-gray-400 rounded-full transition-all"></div>
+                </div>
+            </div>
+            <!-- Right Arrow -->
+            <button id="nextBtn" onclick="nextSlide()" class="w-[3.5vw] h-[3.5vw] rounded-full border border-gray-500 flex items-center justify-center hover:bg-gray-800 transition">
+                <svg class="w-[1.5vw] h-[1.5vw] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Fast Food Menu Section -->
+    <section id="menu-section" class="bg-lightBg text-gray-900 py-20 px-6 md:px-12 lg:px-20 relative min-h-screen">
+        
+        <!-- Heading -->
+        <div class="text-center mb-16 pt-8">
+            <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-wide text-black">Fast Food Menu</h2>
+            <div class="w-24 h-1.5 bg-brandYellow mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 pb-10">
+            
+            <!-- Column 1 -->
+            <div class="flex flex-col gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">ShroomBacon<br>Burger</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$24.00</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">Zinger Double<br>Burger</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$23.00</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">Black Pepper<br>Burger</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$22.50</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="flex flex-col gap-6 lg:gap-8">
+                <!-- Card 4 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">Margherita<br>Pizza</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$27.50</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Opening Times -->
+                <div class="bg-brandYellow rounded-[2rem] p-8 shadow-sm">
+                    <h3 class="text-2xl font-black text-gray-900 text-center mb-1">OPENING TIMES</h3>
+                    <div class="w-12 h-1 bg-gray-900 mx-auto mb-6"></div>
+                    
+                    <div class="flex flex-col gap-3 text-sm font-bold text-gray-900 px-2">
+                        <div class="flex justify-between"><span>Mon</span><span>17:00 to 23:00</span></div>
+                        <div class="flex justify-between"><span>Tue</span><span>17:00 to 23:00</span></div>
+                        <div class="flex justify-between"><span>Wed</span><span>17:00 to 23:00</span></div>
+                        <div class="flex justify-between"><span>Thu</span><span>17:00 to 23:00</span></div>
+                        <div class="flex justify-between"><span>Fri</span><span>16:00 to 24:00</span></div>
+                        <div class="flex justify-between text-brandPink"><span>Sat-Sun</span><span>Closed</span></div>
+                    </div>
+
+                    <div class="bg-brandPink text-white rounded-2xl p-5 text-center mt-8 shadow-md">
+                        <p class="text-xl font-bold mb-1 underline underline-offset-4">+1 234 567 890</p>
+                        <p class="text-[0.7rem] uppercase tracking-wide mt-1">Avenue New Town 123 England</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="flex flex-col gap-6 lg:gap-8">
+                <!-- Card 5 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">Crispy Chicken<br>Burger</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$18.00</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">BBQ Chicken<br>Pizza</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$21.00</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="bg-white rounded-[2rem] p-4 pr-6 flex items-center gap-4 relative shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-[90px] h-[90px] bg-brandPink rounded-full flex-shrink-0 relative overflow-hidden flex items-center justify-center">
+                        <span class="text-white/70 text-xs">Image</span>
+                    </div>
+                    <div class="flex-grow pb-2">
+                        <h3 class="text-xl font-bold leading-tight mb-1">Pepperoni<br>Classic Pizza</h3>
+                        <p class="text-brandPink font-bold text-xl mb-1">$19.50</p>
+                        <div class="flex text-brandYellow text-sm gap-0.5">★ ★ ★ ★ ★</div>
+                    </div>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-brandYellow hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-sm">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- (Moved scroll to top button to fixed layout below) -->
+    </section>
+
+    <!-- Services Section -->
+    <section id="services-section" class="bg-white py-24 px-6 md:px-12 lg:px-20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Top row: Headings and Intro Text -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="md:w-1/2">
+                    <p class="text-brandPink font-bold uppercase tracking-wider text-sm mb-3">Best Solutions</p>
+                    <h2 class="text-5xl lg:text-6xl font-black text-gray-900 leading-[1.15]" style="font-family: 'Poppins', sans-serif;">We Provide Best<br>Services</h2>
+                </div>
+                <div class="md:w-1/2 md:pb-4 text-gray-500 font-medium leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus
+                    doloribus suscipit nemo, mollitia debitis numquam cupiditate
+                    vero ut quasi. Saepe ex quisquam harum esse laborum.
+                </div>
+            </div>
+
+            <!-- Bottom row: 4 Service Items Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center">
+                
+                <!-- Service 1: Afternoon Tea -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full border-[3px] border-brandYellow p-[6px] mx-auto mb-6 transition-transform hover:scale-105 duration-300">
+                        <div class="w-full h-full bg-brandYellow rounded-full flex items-center justify-center text-gray-900">
+                            <!-- Cup SVG -->
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h12v8a6 6 0 0 1-6 6H4V4z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 8h2a3 3 0 0 1 0 6h-2"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Afternoon Tea</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed px-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse, id!</p>
+                </div>
+                
+                <!-- Service 2: Takeaway & Delivery -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full border-[3px] border-brandYellow p-[6px] mx-auto mb-6 transition-transform hover:scale-105 duration-300">
+                        <div class="w-full h-full bg-brandYellow rounded-full flex items-center justify-center text-gray-900">
+                            <!-- Truck SVG -->
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15H3v-6a2 2 0 0 1 2-2h7v8"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7h4l3 4v4h-4"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17h6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Takeaway & Delivery</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed px-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse, id!</p>
+                </div>
+
+                <!-- Service 3: Wine & Cocktails -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full border-[3px] border-brandYellow p-[6px] mx-auto mb-6 transition-transform hover:scale-105 duration-300">
+                        <div class="w-full h-full bg-brandYellow rounded-full flex items-center justify-center text-gray-900">
+                            <!-- Cocktail SVG -->
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 21h6"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5l7 9l7-9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 4l2 3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Wine & Cocktails</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed px-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse, id!</p>
+                </div>
+
+                <!-- Service 4: Alfresco Dining -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full border-[3px] border-brandYellow p-[6px] mx-auto mb-6 transition-transform hover:scale-105 duration-300">
+                        <div class="w-full h-full bg-brandYellow rounded-full flex items-center justify-center text-gray-900">
+                            <!-- Dining/Cloche SVG -->
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 19h18"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 15a8 8 0 0 1 16 0H4z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v-2"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 5h4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Alfresco Dining</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed px-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse, id!</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller Deals Section -->
+    <section id="deals-section" class="bg-white py-24 px-6 md:px-12 lg:px-20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Header -->
+            <div class="mb-12">
+                <p class="text-brandPink font-bold uppercase tracking-wider text-sm mb-3">Weekly Special</p>
+                <h2 class="text-5xl lg:text-6xl font-black text-gray-900 leading-[1.15]" style="font-family: 'Poppins', sans-serif;">Best Seller Deals</h2>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_2.5fr] gap-8">
+                
+                <!-- Left Column (Menu List) -->
+                <div class="bg-brandPink rounded-[2rem] p-6 lg:p-8 flex flex-col gap-4 shadow-md h-fit">
+                    <!-- Active Item -->
+                    <div class="bg-brandYellow rounded-[1rem] p-4 flex items-center gap-3 cursor-pointer shadow-sm transition-transform hover:scale-[1.02]">
+                        <div class="w-4 h-4 bg-brandPink rounded-full flex-shrink-0"></div>
+                        <span class="text-gray-900 font-bold text-lg">Fish Vegetables</span>
+                    </div>
+                    <!-- Inactive Item -->
+                    <div class="bg-white rounded-[1rem] p-4 flex items-center gap-3 cursor-pointer shadow-sm transition-transform hover:scale-[1.02]">
+                        <div class="w-4 h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
+                        <span class="text-gray-900 font-bold text-lg">Buffet Vegas</span>
+                    </div>
+                    <!-- Inactive Item -->
+                    <div class="bg-white rounded-[1rem] p-4 flex items-center gap-3 cursor-pointer shadow-sm transition-transform hover:scale-[1.02]">
+                        <div class="w-4 h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
+                        <span class="text-gray-900 font-bold text-lg">Fish Fry Grilled</span>
+                    </div>
+                    <!-- Inactive Item -->
+                    <div class="bg-white rounded-[1rem] p-4 flex items-center gap-3 cursor-pointer shadow-sm transition-transform hover:scale-[1.02]">
+                        <div class="w-4 h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
+                        <span class="text-gray-900 font-bold text-lg">Tasty Snacks</span>
+                    </div>
+                    <!-- Inactive Item -->
+                    <div class="bg-white rounded-[1rem] p-4 flex items-center gap-3 cursor-pointer shadow-sm transition-transform hover:scale-[1.02]">
+                        <div class="w-4 h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
+                        <span class="text-gray-900 font-bold text-lg">Smoked Chicken</span>
+                    </div>
+                </div>
+
+                <!-- Right Column (Deal Details) -->
+                <div class="border-[4px] border-brandYellow rounded-[2rem] p-10 lg:p-14 shadow-sm relative bg-white flex flex-col">
+                    <h3 class="text-4xl lg:text-5xl font-black text-gray-900 mb-12">Fish With Vegetables</h3>
+                    
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-6 mb-16">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-7 h-7 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-700 font-bold text-[1.1rem]">Fresh & Tasty</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-7 h-7 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-700 font-bold text-[1.1rem]">Best in organic foods</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-7 h-7 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-700 font-bold text-[1.1rem]">100 Fresh Ingredients</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-7 h-7 text-brandGreen flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-700 font-bold text-[1.1rem]">Better for your Health</span>
+                        </div>
+                    </div>
+
+                    <!-- Price & Button -->
+                    <div class="flex flex-col items-start gap-8 mt-auto">
+                        <div class="flex items-end gap-3">
+                            <div class="text-5xl lg:text-6xl font-black text-gray-900 leading-none">
+                                <span class="text-brandPink">$</span>10.85
+                            </div>
+                            <div class="text-2xl lg:text-3xl font-bold text-gray-500 line-through leading-none pb-1 relative top-[-4px]">
+                                $14.75
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative Button Container -->
+                        <div class="inline-block border-[2px] border-brandPink rounded-[14px] p-[4px] mt-2">
+                            <button class="bg-brandPink text-white font-bold text-lg px-8 py-3 rounded-xl hover:bg-opacity-90 transition-all">
+                                Add To Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button (Fixed to bottom right of viewport) -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-10 right-10 w-14 h-14 rounded-full border-[3px] border-brandPink bg-white flex items-center justify-center text-gray-900 hover:bg-gray-50 transition-colors z-50 shadow-lg cursor-pointer group">
+        <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- Slider Logic -->
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const sliderTrack = document.getElementById('sliderTrack');
+        const dots = document.querySelectorAll('.dot');
+        const innerDots = document.querySelectorAll('.inner-dot');
+
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            dots.forEach((dot, index) => {
+                if(index === currentSlide) {
+                    dot.classList.add('dot-active');
+                    innerDots[index].classList.replace('w-[0.8vw]', 'w-full');
+                    innerDots[index].classList.replace('h-[0.8vw]', 'h-full');
+                } else {
+                    dot.classList.remove('dot-active');
+                    innerDots[index].classList.replace('w-full', 'w-[0.8vw]');
+                    innerDots[index].classList.replace('h-full', 'h-[0.8vw]');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+    </script>
+</body>
+</html>
